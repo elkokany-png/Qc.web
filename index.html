@@ -1991,22 +1991,52 @@ html[data-theme="dark"] .web-install-help{background:#0f1d30;border-color:var(--
 @media print{.web-panel{display:none !important}}
 
 /* ===== الهيكل الخارجي زي Qc.web =====
-   شاشة الدخول: خلفية زرقا مقصوصة بالورب على أبيض مائل،
-   اللوجو فوق الكارت الأبيض في النص، وزرار English.
+   شاشة الدخول واسعة زي الويب على الكمبيوتر والموبايل:
+   الخلفية الزرقا مالية الشاشة كلها وباينة كإطار واسع حوالين
+   الكارت من كل ناحية، واللوجو فوق الكارت، والكارت نفسه في
+   النص بالظبط بهوامش واضحة — مش ممدود على الشاشة كلها.
    جوه التطبيق: قائمة جانبية (يمين في العربي) فيها اللوجو
    وزرار طيّ، والمحتوى واسع جنبها على الكمبيوتر، وعلى
-   الموبايل القائمة واسعة بالأسماء جنب الأيقونات زي الكمبيوتر.
+   الموبايل القائمة واسعة بالأسماء جنب أيقوناتها زي الكمبيوتر.
    الصفحات والبيانات من جوه زي ما هي بالظبط. */
-.auth-overlay{background:linear-gradient(155deg,#2f6db3 0%,#4378ae 44%,#f4f6f9 44.2%,#f4f6f9 100%)}
-.auth-wrap{width:min(470px,100%)}
-.auth-brand{flex-direction:column;text-align:center;gap:7px;margin-bottom:18px}
-.auth-brand .brand-logo{width:76px;height:76px;border-radius:20px}
+.auth-overlay{
+  background:
+    radial-gradient(560px 380px at 85% -60px, rgba(255,255,255,.20), rgba(255,255,255,0) 70%),
+    radial-gradient(640px 460px at -120px 108%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%),
+    linear-gradient(155deg,#2f6db3 0%,#386da6 52%,#274b73 100%);
+}
+.auth-wrap{
+  width:min(520px,calc(100% - 64px));
+  padding:calc(36px + var(--top-pad)) 0 calc(36px + var(--bottom-pad));
+}
+.auth-brand{flex-direction:column;text-align:center;gap:7px;margin-bottom:20px}
+.auth-brand .brand-logo{width:76px;height:76px;border-radius:20px;box-shadow:0 12px 28px rgba(10,30,55,.35)}
 .auth-brand .ab-name{font-size:28px}
 .auth-brand .ab-sub{font-size:13.5px}
 .auth-actions{margin-inline-start:0;margin-top:5px}
 .auth-brand .auth-lang{background:#fff;color:#386da6;border:none;box-shadow:0 5px 16px rgba(14,42,63,.22);padding:8px 18px}
-html[data-theme="dark"] .auth-overlay{background:linear-gradient(155deg,#1d3a5c 0%,#274b73 44%,#0d1622 44.2%,#0d1622 100%)}
+.auth-card{
+  border-radius:26px;padding:22px 22px 20px;
+  box-shadow:0 24px 54px rgba(10,30,55,.38);
+}
+html[data-theme="dark"] .auth-overlay{
+  background:
+    radial-gradient(560px 380px at 85% -60px, rgba(127,176,221,.22), rgba(127,176,221,0) 70%),
+    radial-gradient(640px 460px at -120px 108%, rgba(127,176,221,.14), rgba(127,176,221,0) 70%),
+    linear-gradient(155deg,#1d3a5c 0%,#16304f 55%,#0d1622 100%);
+}
 html[data-theme="dark"] .auth-brand .auth-lang{background:#fff;color:#274b73}
+@media (max-width:520px){
+  /* على الموبايل كمان الإطار باين: هوامش واضحة حوالين الكارت
+     من اليمين والشمال وفوق وتحت، والخلفية الزرقا حوالينه */
+  .auth-wrap{
+    width:calc(100% - 56px);
+    padding:calc(30px + var(--top-pad)) 0 calc(30px + var(--bottom-pad));
+  }
+  .auth-brand .brand-logo{width:66px;height:66px;border-radius:18px}
+  .auth-brand .ab-name{font-size:25px}
+  .auth-card{border-radius:24px;padding:19px 17px 17px}
+}
 
 .phone{
   max-width:none;width:100%;margin:0;box-shadow:none;
