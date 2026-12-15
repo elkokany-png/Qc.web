@@ -17,6 +17,7 @@
   --red-bg:#fde4e1; --red:#d92d20; --amber-bg:#fef0c7; --amber:#b54708;
   --shadow:0 2px 10px rgba(15,42,63,.07);
   --bottom-pad:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  --ui-zoom:1;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -1576,9 +1577,10 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
 /* ===== Qc.web shell: wide website with the KPI-portal sidebar ===== */
 html{background:#f4f7fb}
 body{background:#f4f7fb;padding-bottom:0}
-.app{display:flex;align-items:stretch;min-height:100vh;max-width:none;box-shadow:none;background:transparent;position:static}
+.app{display:flex;align-items:stretch;min-height:calc(100vh / var(--ui-zoom,1));max-width:none;box-shadow:none;background:transparent;position:static}
 .side{width:300px;flex:0 0 300px;background:linear-gradient(180deg,#111c33 0%,#0a1120 100%);color:#fff;
-  padding:22px 16px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;box-sizing:border-box}
+  padding:22px 16px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;
+  height:calc(100vh / var(--ui-zoom,1));min-height:calc(100vh / var(--ui-zoom,1));box-sizing:border-box}
 .side .brand{display:flex;align-items:center;gap:10px;color:#fff;padding:2px 2px 4px}
 .side .brand .brand-logo{width:44px;height:44px;border-radius:13px;flex:none;display:block;box-shadow:0 6px 16px rgba(0,0,0,.28)}
 .side .brand .name{color:#fff;font-size:17px;font-weight:900;line-height:1.1}
@@ -2199,6 +2201,61 @@ html[dir="ltr"] .ai-resize{right:auto;left:0;border-top-right-radius:0;border-to
 /* cheaper style/layout work on a phone: each card and page is its own box */
 .card,.counter,.quick-item,.entry-item,.rec-item,.ncr-record{contain:layout style}
 html[dir="ltr"] .ai-panel{left:auto;right:22px;transform-origin:bottom right}
+/* ===== the round top-bar button: web page <-> installed app ===== */
+.applink-overlay{
+  position:fixed;inset:0;background:rgba(15,35,55,.55);z-index:93;display:none;
+  align-items:flex-end;justify-content:center;
+}
+.applink-overlay.show{display:flex}
+.applink-sheet{
+  background:#fff;width:min(520px,100%);max-height:86dvh;overflow-y:auto;
+  border-radius:22px 22px 0 0;padding:16px 16px calc(24px + var(--bottom-pad));
+  box-shadow:0 -10px 34px rgba(15,42,63,.28);animation:appLinkIn .2s ease;
+}
+@keyframes appLinkIn{from{transform:translateY(16px);opacity:.5}to{transform:none;opacity:1}}
+.applink-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.applink-head > .ic{width:25px;height:25px;color:var(--teal-700)}
+.applink-head h2{margin:0;font-size:18px;font-weight:900;flex:1;color:var(--ink)}
+.applink-close{width:38px;height:38px;border-radius:11px;background:#f0f5f2;display:grid;place-items:center;color:var(--ink)}
+.applink-close .ic{width:19px;height:19px}
+.applink-sub{margin:0 2px 14px;font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.7}
+.applink-act{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:start;
+  background:#f2f6fa;border:1.5px solid #dbe5ef;border-radius:15px;padding:13px 14px;margin-bottom:10px;
+  color:var(--ink);transition:background .15s ease,transform .08s ease;
+}
+.applink-act:last-child{margin-bottom:0}
+.applink-act .ic{width:23px;height:23px;color:var(--teal-700);flex:none}
+.applink-act .t{flex:1;min-width:0;display:block}
+.applink-act .a{display:block;font-size:15px;font-weight:900;line-height:1.35}
+.applink-act .h{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:3px;line-height:1.5}
+.applink-act .u{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:3px;direction:ltr;unicode-bidi:embed;word-break:break-all;text-align:start}
+.applink-act.primary{background:linear-gradient(135deg,var(--teal-900),var(--teal-700));border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(14,42,63,.22)}
+.applink-act.primary .ic{color:#5eead4}
+.applink-act.primary .h,.applink-act.primary .u{color:#cfe0f0}
+.applink-act:active{transform:translateY(1px)}
+.applink-act.done{background:#e6f4ec;border-color:#bfe0cd;color:#146c43}
+.applink-act.done .ic{color:#146c43}
+.applink-act.done .h,.applink-act.done .u{color:#3f7d5c}
+.applink-note{
+  margin-top:12px;background:var(--amber-bg);color:#7a4a08;border:1px solid #f3d79a;border-radius:13px;
+  padding:11px 13px;font-size:13px;font-weight:800;line-height:1.75;
+}
+.applink-note[hidden]{display:none}
+.applink-note .applink-url{
+  display:block;width:100%;margin-top:8px;border:1.5px solid #e3c98d;background:#fffdf6;border-radius:10px;
+  padding:9px 11px;font-size:12.5px;font-weight:700;color:#0e2a3f;direction:ltr;
+}
+html[data-theme="dark"] .applink-sheet{background:#182233}
+html[data-theme="dark"] .applink-close{background:#1f2a3f;color:#e6edf7}
+html[data-theme="dark"] .applink-act{background:#131b2a;border-color:#26314a;color:#e6edf7}
+html[data-theme="dark"] .applink-act .h,
+html[data-theme="dark"] .applink-act .u{color:#94a3b8}
+html[data-theme="dark"] .applink-act.primary{background:linear-gradient(135deg,#1c2c52,#386da6);border-color:transparent;color:#fff}
+html[data-theme="dark"] .applink-act.done{background:#12283a;border-color:#2a5a44;color:#7ce0a8}
+html[data-theme="dark"] .applink-note{background:#3a2a12;border-color:#5a4520;color:#fbbf24}
+html[data-theme="dark"] .applink-note .applink-url{background:#131b2a;border-color:#5a4520;color:#fbbf24}
+@media print{.applink-overlay{display:none !important}}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#111c33">
@@ -2345,8 +2402,8 @@ html[dir="ltr"] .ai-panel{left:auto;right:22px;transform-origin:bottom right}
   <div class="main">
   <header>
     <div class="topbar">
-      <button type="button" class="mode-btn" id="modeBtn" title="التبديل بين سمارت كيو سي وكيو ويب">
-        <svg class="ic"><use href="#i-swap"/></svg><span id="modeLabel">كيو ويب</span>
+      <button type="button" class="mode-btn" id="modeBtn" aria-label="نزّل تطبيق سمارت كيو سي على تليفونك" title="نزّل تطبيق سمارت كيو سي على تليفونك">
+        <svg class="ic"><use href="#i-download"/></svg><span id="modeLabel">تنزيل التطبيق</span>
       </button>
       <button class="lang-btn" id="langBtn">
         <svg class="ic"><use href="#i-globe"/></svg><span id="langLabel">English</span>
@@ -3084,6 +3141,24 @@ html[dir="ltr"] .ai-panel{left:auto;right:22px;transform-origin:bottom right}
   </section>
 
   <div class="toast" id="toast" role="status"></div>
+</div>
+
+<!-- دايرة فوق: التبديل بين صفحة الويب والتطبيق اللي على تليفونك.
+     على الويب بتعرض تنزيل التطبيق، وجوه التطبيق بتعرض نسخ رابط الويب
+     أو فتحه في المتصفح. -->
+<div class="applink-overlay" id="appLinkOverlay" role="dialog" aria-modal="true" aria-labelledby="appLinkTitle">
+  <div class="applink-sheet" id="appLinkSheet" tabindex="-1">
+    <div class="applink-head">
+      <svg class="ic"><use id="appLinkIcon" href="#i-download"/></svg>
+      <h2 id="appLinkTitle">التطبيق على تليفونك</h2>
+      <button type="button" class="applink-close" id="appLinkClose" aria-label="إغلاق">
+        <svg class="ic"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <p class="applink-sub" id="appLinkSub"></p>
+    <div class="applink-actions" id="appLinkActions"></div>
+    <div class="applink-note" id="appLinkNote" hidden></div>
+  </div>
 </div>
 
 <!-- سجل الدخول: التطبيق بيفتح على الشاشة دي، وكل مفتش
@@ -9267,8 +9342,6 @@ html[dir="ltr"] .ai-panel{left:auto;right:22px;transform-origin:bottom right}
     if(userBar && mainEl && userBar.parentNode !== mainEl) mainEl.appendChild(userBar);
     if(sideFoot) sideFoot.style.display='none';
     root.setAttribute('data-layout','phone');
-    var l=document.getElementById('modeLabel'); if(l) l.textContent='سمارت كيو سي';
-    var b=document.getElementById('modeBtn'); if(b) b.title='ارجع لكيو ويب';
   }
   function toWide(){
     if(!brand || !nav) return;
@@ -9277,8 +9350,6 @@ html[dir="ltr"] .ai-panel{left:auto;right:22px;transform-origin:bottom right}
     if(userBar && userBar.parentNode !== side) side.appendChild(userBar);
     if(sideFoot) sideFoot.style.display='';
     root.setAttribute('data-layout','wide');
-    var l=document.getElementById('modeLabel'); if(l) l.textContent='كيو ويب';
-    var b=document.getElementById('modeBtn'); if(b) b.title='التبديل بين سمارت كيو سي وكيو ويب';
   }
   function apply(mode){
     if(!grab()) return;
@@ -9289,13 +9360,311 @@ html[dir="ltr"] .ai-panel{left:auto;right:22px;transform-origin:bottom right}
   }
   var saved='wide';
   setTimeout(function(){ apply(saved); }, 400);
-  document.addEventListener('click', function(e){
-    var t=e.target;
-    while(t && t!==document && !(t.id && t.id==='modeBtn')) t=t.parentNode;
-    if(!t || t===document) return;
-    apply(root.getAttribute('data-layout')==='phone' ? 'wide' : 'phone');
-  });
+  /* The round button in the top bar is no longer the layout switch:
+     it is the switch between the web page and the installed app. */
   window.__qcLayout=apply;
+})();
+</script>
+<script>/* The round button in the top bar: the two-way switch between the web page
+   and the installed phone app.
+   - on the web page in a browser it offers «تنزيل التطبيق»
+   - inside the installed app it offers «نسخ رابط الويب» and «فتح الرابط» */
+(function(){
+  "use strict";
+  var WEB = "https://elkokany-png.github.io/Qc.web/";
+  var overlay = document.getElementById("appLinkOverlay");
+  var sheet   = document.getElementById("appLinkSheet");
+  var iconEl  = document.getElementById("appLinkIcon");
+  var titleEl = document.getElementById("appLinkTitle");
+  var subEl   = document.getElementById("appLinkSub");
+  var actsEl  = document.getElementById("appLinkActions");
+  var noteEl  = document.getElementById("appLinkNote");
+  var btn     = document.getElementById("modeBtn");
+  var labelEl = document.getElementById("modeLabel");
+  var deferred = null, lastFocus = null, toastTimer = null;
+  if(!overlay || !actsEl || !btn) return;
+
+  function en(){ return document.documentElement.lang === "en"; }
+  function L(ar, eng){ return en() ? eng : ar; }
+  function esc(t){
+    return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  /* the app's own toast line, reused so the confirmation looks native */
+  function toast(msg){
+    var el = document.getElementById("toast");
+    if(!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+  }
+
+  /* where am I: a browser tab or the installed app? */
+  function isStandalone(){
+    try{
+      if(window.matchMedia){
+        if(window.matchMedia("(display-mode: standalone)").matches) return true;
+        if(window.matchMedia("(display-mode: fullscreen)").matches) return true;
+        if(window.matchMedia("(display-mode: minimal-ui)").matches) return true;
+      }
+    }catch(e){}
+    return window.navigator.standalone === true;
+  }
+  function isIOS(){
+    var ua = navigator.userAgent || "";
+    return /iPad|iPhone|iPod/.test(ua)
+      || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  /* no install prompt from the browser: the menu is the only way in */
+  function menuHint(){
+    if(isIOS())
+      return L("من سفاري: دوس زر المشاركة في المتصفح، وبعدين اختار «إضافة إلى الشاشة الرئيسية».",
+               "In Safari: tap the Share button, then choose \u201cAdd to Home Screen\u201d.");
+    return L("من قائمة المتصفح (\u22ee) فوق: اختار «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».",
+             "From the browser menu (\u22ee) at the top: choose \u201cAdd to Home Screen\u201d or \u201cInstall app\u201d.");
+  }
+
+  /* the button itself says where it takes him */
+  function paintButton(){
+    var on = isStandalone();
+    if(labelEl) labelEl.textContent = on ? L("كيو ويب","Qc.web") : L("تنزيل التطبيق","Install app");
+    var t = on
+      ? L("رابط الويب: انسخه أو افتحه في المتصفح","The web link: copy it or open it in the browser")
+      : L("نزّل تطبيق سمارت كيو سي على تليفونك","Install Smart QC on your phone");
+    btn.title = t;
+    btn.setAttribute("aria-label", t);
+    var u = btn.querySelector("use");
+    if(u) u.setAttribute("href", on ? "#i-globe" : "#i-download");
+  }
+
+  function showNote(text){
+    noteEl.hidden = false;
+    noteEl.textContent = text;
+  }
+  function clearNote(){
+    noteEl.hidden = true;
+    noteEl.textContent = "";
+  }
+  function noteWithLink(){
+    noteEl.hidden = false;
+    noteEl.innerHTML = '<span>' + esc(L("مش قادر أنسخ لوحده. دوس على الرابط وانسخه بإيدك:",
+                                        "Could not copy. Tap the link and copy it by hand:"))
+      + '</span><input class="applink-url" id="appLinkUrl" readonly dir="ltr" value="' + esc(WEB) + '">';
+    var inp = document.getElementById("appLinkUrl");
+    if(inp){ try{ inp.focus(); inp.select(); }catch(e){} }
+  }
+
+  /* ---- copy the web link ---- */
+  function copied(){
+    var b = document.getElementById("appLinkCopy");
+    if(b){
+      b.classList.add("done");
+      var a = b.querySelector(".a"), u = b.querySelector(".u");
+      if(a) a.textContent = L("تم النسخ \u2713","Copied \u2713");
+      if(u) u.textContent = L("الرابط بقى في الحافظة","The link is on your clipboard");
+    }
+    setTimeout(function(){
+      if(overlay.classList.contains("show")) render();
+    }, 2200);
+  }
+  function copyByHand(){
+    var ta = document.createElement("textarea");
+    ta.value = WEB;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:-200px;inset-inline-start:-200px;opacity:0";
+    document.body.appendChild(ta);
+    var ok = false;
+    try{
+      ta.select();
+      ta.setSelectionRange(0, WEB.length);
+      ok = document.execCommand("copy");
+    }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyLink(){
+    clearNote();
+    var fallback = function(){ if(copyByHand()) copied(); else noteWithLink(); };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(WEB).then(copied, fallback);
+        return;
+      }
+    }catch(e){}
+    fallback();
+  }
+
+  /* ---- open the web page in the browser ---- */
+  function openLink(){
+    var w = null;
+    try{ w = window.open(WEB, "_blank"); }catch(e){ w = null; }
+    if(w){ try{ w.opener = null; }catch(e){} return; }
+    /* the app's own window has no browser bar: go there directly */
+    try{ window.location.href = WEB; }catch(e){}
+  }
+
+  /* ---- install the app ---- */
+  function install(){
+    clearNote();
+    if(!deferred){ showNote(menuHint()); return; }
+    var p = deferred;
+    deferred = null;
+    try{ p.prompt(); }catch(e){ showNote(menuHint()); return; }
+    var choice = p.userChoice;
+    if(choice && choice.then){
+      choice.then(function(c){
+        if(c && c.outcome === "accepted"){
+          close();
+          toast(L("بيتثبت التطبيق على تليفونك \u2713","Installing the app \u2713"));
+        }else{
+          showNote(L("التثبيت ما تمّش. تقدر تثبّته في أي وقت من قائمة المتصفح: «إضافة إلى الشاشة الرئيسية».",
+                     "Install was dismissed. You can install any time from the browser menu: \u201cAdd to Home Screen\u201d."));
+        }
+      }).catch(function(){ showNote(menuHint()); });
+    }
+  }
+
+  /* ---- the sheet ---- */
+  function render(){
+    clearNote();
+    var on = isStandalone();
+    if(on){
+      iconEl.setAttribute("href", "#i-globe");
+      titleEl.textContent = L("انت جوه التطبيق","You are in the app");
+      subEl.textContent = L("التطبيق مفتوح من على شاشة تليفونك. تحب تاخد رابط الويب؟",
+                            "The app is open from your home screen. Want the web link?");
+      actsEl.innerHTML =
+          '<button type="button" class="applink-act primary" id="appLinkCopy">'
+        +   '<svg class="ic"><use href="#i-copy"/></svg>'
+        +   '<span class="t"><span class="a">' + esc(L("نسخ رابط الويب","Copy the web link")) + '</span>'
+        +   '<span class="u">' + esc(WEB) + '</span></span>'
+        + '</button>'
+        + '<button type="button" class="applink-act" id="appLinkOpen">'
+        +   '<svg class="ic"><use href="#i-globe"/></svg>'
+        +   '<span class="t"><span class="a">' + esc(L("فتح الرابط","Open the link")) + '</span>'
+        +   '<span class="h">' + esc(L("هيفتح صفحة الويب في المتصفح","Opens the web page in the browser")) + '</span></span>'
+        + '</button>';
+      var c = document.getElementById("appLinkCopy");
+      if(c) c.addEventListener("click", copyLink);
+      var o = document.getElementById("appLinkOpen");
+      if(o) o.addEventListener("click", function(){ close(); openLink(); });
+    }else{
+      iconEl.setAttribute("href", "#i-download");
+      titleEl.textContent = L("التطبيق على تليفونك","The app on your phone");
+      subEl.textContent = L("ثبّت «سمارت كيو سي» على شاشة تليفونك: بيفتح من غير متصفح، وكل سجلاتك وفحوصاتك تفضل زي ما هي.",
+                            "Install \u201cSmart QC\u201d on your home screen: it opens without the browser and all your records stay as they are.");
+      actsEl.innerHTML =
+          '<button type="button" class="applink-act primary" id="appLinkInstall">'
+        +   '<svg class="ic"><use href="#i-download"/></svg>'
+        +   '<span class="t"><span class="a">' + esc(L("تنزيل التطبيق","Install the app")) + '</span>'
+        +   '<span class="h">' + esc(L("هيتضاف على الشاشة الرئيسية","It goes on your home screen")) + '</span></span>'
+        + '</button>';
+      var i = document.getElementById("appLinkInstall");
+      if(i) i.addEventListener("click", install);
+    }
+  }
+  /* The page is pinned to a 1280-wide layout, so a phone browser shows it
+     scaled down (visualViewport.scale < 1) and a 15px sheet would be unreadable.
+     Scale the sheet back up by the same factor, so it reads like a normal
+     phone sheet; on a normal desktop screen the factor is 1 and nothing changes. */
+  function fit(){
+    var k = 1, vv = null;
+    try{ vv = window.visualViewport; }catch(e){ vv = null; }
+    var w = 0, h = 0, ox = 0, oy = 0;
+    if(vv && vv.scale > 0){
+      k = 1 / vv.scale;
+      w = vv.width; h = vv.height;
+      ox = vv.offsetLeft || 0; oy = vv.offsetTop || 0;
+    }
+    if(!isFinite(k) || k <= 0) k = 1;
+    k = Math.min(4, Math.max(1, k));
+    /* the backdrop covers exactly what he can see, not the whole tall layout */
+    if(w && h){
+      overlay.style.top = Math.round(oy) + "px";
+      overlay.style.left = Math.round(ox) + "px";
+      overlay.style.right = "auto";
+      overlay.style.bottom = "auto";
+      overlay.style.width = Math.round(w) + "px";
+      overlay.style.height = Math.round(h) + "px";
+    }
+    if(k < 1.03){
+      sheet.style.zoom = "";
+      sheet.style.width = "";
+      sheet.style.maxHeight = "";
+      return;
+    }
+    sheet.style.zoom = String(Math.round(k * 1000) / 1000);
+    sheet.style.width = Math.min(520, Math.max(280, Math.round(w * 0.94 / k))) + "px";
+    sheet.style.maxHeight = Math.round(h * 0.82 / k) + "px";
+  }
+  function open(){
+    render();
+    paintButton();
+    fit();
+    lastFocus = document.activeElement;
+    overlay.classList.add("show");
+    setTimeout(function(){ try{ sheet.focus(); }catch(e){} }, 40);
+  }
+  function close(){
+    overlay.classList.remove("show");
+    if(lastFocus && lastFocus.focus){ try{ lastFocus.focus(); }catch(e){} }
+  }
+
+  btn.addEventListener("click", function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    open();
+  });
+  var refit = function(){ if(overlay.classList.contains("show")) fit(); };
+  window.addEventListener("resize", refit);
+  try{
+    if(window.visualViewport){
+      window.visualViewport.addEventListener("resize", refit);
+      window.visualViewport.addEventListener("scroll", refit);
+    }
+  }catch(e){}
+
+  var closeBtn = document.getElementById("appLinkClose");
+  if(closeBtn) closeBtn.addEventListener("click", close);
+  overlay.addEventListener("click", function(e){ if(e.target === overlay) close(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && overlay.classList.contains("show")) close();
+  });
+
+  /* the browser tells us when the app can be installed */
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferred = e;
+  });
+  window.addEventListener("appinstalled", function(){
+    deferred = null;
+    paintButton();
+    toast(L("التطبيق اتثبت على تليفونك \u2713","The app is installed \u2713"));
+  });
+  try{
+    var mq = window.matchMedia("(display-mode: standalone)");
+    var onMode = function(){
+      paintButton();
+      if(overlay.classList.contains("show")) render();
+    };
+    if(mq.addEventListener) mq.addEventListener("change", onMode);
+    else if(mq.addListener) mq.addListener(onMode);
+  }catch(e){}
+
+  /* keep the label in the app's language */
+  var langBtn = document.getElementById("langBtn");
+  if(langBtn) langBtn.addEventListener("click", function(){
+    setTimeout(function(){
+      paintButton();
+      if(overlay.classList.contains("show")) render();
+    }, 0);
+  });
+
+  paintButton();
+  setTimeout(paintButton, 600);
+  window.__qcAppLink = { open: open, close: close };
 })();
 </script>
 <script>/* page zoom: + and − in the top bar, remembered per browser */
@@ -9304,6 +9673,8 @@ html[dir="ltr"] .ai-panel{left:auto;right:22px;transform-origin:bottom right}
   function apply(z){
     z=Math.max(0.6, Math.min(2, Math.round(z*100)/100));
     root.style.zoom=z;
+    /* the page zoom shrinks 100vh with it, so the shell compensates */
+    root.style.setProperty('--ui-zoom', String(z));
     var l=document.getElementById('zoomLabel');
     if(l) l.textContent=Math.round(z*100)+'%';
     try{ localStorage.setItem(KEY, String(z)); }catch(e){}
