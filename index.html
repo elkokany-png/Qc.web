@@ -1995,7 +1995,7 @@ html[data-theme="dark"] .web-install-help{background:#0f1d30;border-color:var(--
    اللوجو فوق الكارت الأبيض في النص، وزرار English.
    جوه التطبيق: قائمة جانبية (يمين في العربي) فيها اللوجو
    وزرار طيّ، والمحتوى واسع جنبها على الكمبيوتر، وعلى
-   الموبايل القائمة بتتقلص لأيقونات بس والمحتوى جنبها.
+   الموبايل القائمة واسعة بالأسماء جنب الأيقونات زي الكمبيوتر.
    الصفحات والبيانات من جوه زي ما هي بالظبط. */
 .auth-overlay{background:linear-gradient(155deg,#2f6db3 0%,#4378ae 44%,#f4f6f9 44.2%,#f4f6f9 100%)}
 .auth-wrap{width:min(470px,100%)}
@@ -2075,36 +2075,44 @@ html[data-theme="dark"] .side-toggle{background:#1c3350}
 .ai-panel{right:auto;inset-inline-end:18px;bottom:calc(92px + var(--bottom-pad))}
 .toast{bottom:calc(26px + var(--bottom-pad))}
 
-/* على الموبايل كمان دي نسخة ويب: القائمة الجانبية باينة على
-   طول على جنب الشاشة باللوجو وأسماء الصفحات تحت أيقوناتها،
-   ومفيش شريط تنقل تحت خالص. زرار الطيّ بيقلصها لأيقونات بس
-   لو عاوز المحتوى أوسع، ودوسة تانية ترجع الأسماء. */
+/* على الموبايل كمان دي نسخة ويب: القائمة الجانبية واسعة
+   وباينة على طول على جنب الشاشة زي الكمبيوتر بالظبط،
+   اللوجو فوق وأسماء الصفحات جنب أيقوناتها (مش تحتها ومش
+   أيقونات بس)، ومفيش شريط تنقل تحت خالص. دي الحالة
+   الافتراضية دايمًا عند الفتح. زرار الطيّ اختياري: بيقلصها
+   لأيقونات بس لو عاوز المحتوى أوسع، ودوسة تانية ترجعها
+   واسعة بالأسماء. */
 @media (max-width:860px){
-  .phone{grid-template-columns:96px minmax(0,1fr)}
+  .phone{grid-template-columns:clamp(128px,38vw,176px) minmax(0,1fr)}
   .phone.side-collapsed{grid-template-columns:62px minmax(0,1fr)}
   .bottom-nav{
     position:sticky;top:0;bottom:auto;left:auto;transform:none;
     flex-direction:column;height:100dvh;padding-inline:8px;
   }
-  .side-head{flex-direction:column;gap:7px;padding-inline:0;text-align:center}
-  .side-head .brand-logo{width:42px;height:42px}
-  .side-brand-text{flex:none;text-align:center}
-  .side-brand-text .name{font-size:13.5px}
+  .side-head{flex-direction:row;gap:5px;padding-inline:2px;text-align:start}
+  .side-head .brand-logo{width:30px;height:30px;border-radius:9px}
+  .side-brand-text{flex:1;min-width:0;text-align:start}
+  .side-brand-text .name{font-size:12.5px}
   .side-brand-text .sub{display:none}
-  .side-toggle{display:grid}
+  .side-toggle{display:grid;width:24px;height:24px;border-radius:8px}
+  .side-toggle svg{width:15px;height:15px}
   .bottom-nav .nav-item{
-    flex-direction:column;justify-content:center;gap:3px;
-    padding:7px 2px;min-height:56px;font-size:11px;line-height:1.25;
-    text-align:center;white-space:normal;
+    flex-direction:row;justify-content:flex-start;gap:8px;
+    padding:8px 10px;min-height:46px;font-size:13px;line-height:1.3;
+    text-align:start;white-space:normal;
   }
-  .bottom-nav .nav-item svg{width:21px;height:21px}
-  .bottom-nav .nav-item span{display:block}
+  .bottom-nav .nav-item svg{width:20px;height:20px}
+  .bottom-nav .nav-item span{display:block;min-width:0}
+  .phone.side-collapsed .side-head{flex-direction:column;gap:9px;padding-inline:0}
   .phone.side-collapsed .side-brand-text,
   .phone.side-collapsed .bottom-nav .nav-item span{display:none}
-  .phone.side-collapsed .bottom-nav .nav-item{min-height:50px}
-  .side-foot{justify-content:center}
-  .side-foot span{display:none}
+  .phone.side-collapsed .bottom-nav .nav-item{justify-content:center;padding-inline:0;min-height:50px}
+  .side-foot{justify-content:flex-start;font-size:11px}
+  .side-foot span{display:block}
+  .phone.side-collapsed .side-foot{justify-content:center}
+  .phone.side-collapsed .side-foot span{display:none}
   header{padding-inline:12px}
+  .top-actions{flex-wrap:wrap;justify-content:flex-end}
   main{padding:10px 11px 30px}
   .title-row h1{font-size:18px}
   .ai-fab{inset-inline-end:12px}
@@ -3923,9 +3931,15 @@ html[data-theme="dark"] .side-toggle{background:#1c3350}
       showPage(page);
     });
   });
+  /* القائمة الجانبية بتفتح واسعة بالأسماء دايمًا، حتى على
+     الموبايل: أي حالة طيّ قديمة أو محفوظة بتتلغي عند الفتح،
+     والطيّ بيحصل بس لو دوست الزرار بنفسك في نفس الجلسة. */
+  var shellEl = document.querySelector(".phone");
+  if(shellEl) shellEl.classList.remove("side-collapsed");
   /* زرار طيّ القائمة الجانبية: يقلصها لأيقونات ويرجعها */
   var sideToggle = document.getElementById("sideToggle");
   if(sideToggle){
+    sideToggle.setAttribute("aria-expanded", "true");
     sideToggle.addEventListener("click", function(){
       var shell = document.querySelector(".phone");
       var collapsed = shell.classList.toggle("side-collapsed");
