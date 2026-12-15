@@ -2075,14 +2075,33 @@ html[data-theme="dark"] .side-toggle{background:#1c3350}
 .ai-panel{right:auto;inset-inline-end:18px;bottom:calc(92px + var(--bottom-pad))}
 .toast{bottom:calc(26px + var(--bottom-pad))}
 
+/* على الموبايل كمان دي نسخة ويب: القائمة الجانبية باينة على
+   طول على جنب الشاشة باللوجو وأسماء الصفحات تحت أيقوناتها،
+   ومفيش شريط تنقل تحت خالص. زرار الطيّ بيقلصها لأيقونات بس
+   لو عاوز المحتوى أوسع، ودوسة تانية ترجع الأسماء. */
 @media (max-width:860px){
-  .phone,.phone.side-collapsed{grid-template-columns:64px minmax(0,1fr)}
-  .bottom-nav{padding-inline:8px}
-  .side-head{flex-direction:column;gap:8px;padding-inline:0}
-  .side-head .brand-logo{width:38px;height:38px}
-  .side-brand-text,.side-toggle{display:none}
-  .bottom-nav .nav-item{justify-content:center;padding-inline:0;min-height:48px}
-  .bottom-nav .nav-item span{display:none}
+  .phone{grid-template-columns:96px minmax(0,1fr)}
+  .phone.side-collapsed{grid-template-columns:62px minmax(0,1fr)}
+  .bottom-nav{
+    position:sticky;top:0;bottom:auto;left:auto;transform:none;
+    flex-direction:column;height:100dvh;padding-inline:8px;
+  }
+  .side-head{flex-direction:column;gap:7px;padding-inline:0;text-align:center}
+  .side-head .brand-logo{width:42px;height:42px}
+  .side-brand-text{flex:none;text-align:center}
+  .side-brand-text .name{font-size:13.5px}
+  .side-brand-text .sub{display:none}
+  .side-toggle{display:grid}
+  .bottom-nav .nav-item{
+    flex-direction:column;justify-content:center;gap:3px;
+    padding:7px 2px;min-height:56px;font-size:11px;line-height:1.25;
+    text-align:center;white-space:normal;
+  }
+  .bottom-nav .nav-item svg{width:21px;height:21px}
+  .bottom-nav .nav-item span{display:block}
+  .phone.side-collapsed .side-brand-text,
+  .phone.side-collapsed .bottom-nav .nav-item span{display:none}
+  .phone.side-collapsed .bottom-nav .nav-item{min-height:50px}
   .side-foot{justify-content:center}
   .side-foot span{display:none}
   header{padding-inline:12px}
@@ -2860,7 +2879,7 @@ html[data-theme="dark"] .side-toggle{background:#1c3350}
 
   </main>
 
-  <nav class="bottom-nav" id="bottomNav" aria-label="التنقل">
+  <nav class="bottom-nav" id="bottomNav" aria-label="القائمة الجانبية">
     <div class="side-head">
       <svg class="brand-logo" viewBox="0 0 100 100" role="img" aria-label="Smart QC logo"><rect width="100" height="100" rx="22" fill="#0b4fd6"/><path d="M50 10 79 27v31L50 74 21 58V27z" fill="#fff"/><path d="m35 43 10 10 21-23" fill="none" stroke="#0b4fd6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><text x="50" y="95" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="900" fill="#fff">QC</text></svg>
       <div class="side-brand-text">
